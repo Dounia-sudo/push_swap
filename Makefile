@@ -3,6 +3,7 @@ CC = cc
 CFLAGS = -Wall -Wextra -Werror -I.
 SRC = parsing/flags_to_zero.c \
 			parsing/is_flag.c \
+			parsing/active_flag.c \
 			main.c
 
 OBJS = $(SRC:.c=.o)
