@@ -6,7 +6,7 @@
 /*   By: aybouarg <aybouarg@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 10:05:24 by aybouarg          #+#    #+#             */
-/*   Updated: 2026/12/12 14:35:03 by aybouarg         ###   ########.fr       */
+/*   Updated: 2026/12/12 16:58:53 by aybouarg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,11 +39,16 @@ typedef struct s_flags
 } t_flags;
 
 
-//parsing
+//parsing : flags
 void  flags_to_zero(t_flags *flag); //initialize flags b 0
 int is_flag(char *s); // if argmnt start with "--" == flag
 int active_flag(char *s, t_flags *flag);
 int active_bench(char *s, t_flags *flag);
 int ft_strcmp(char *s1, char *s2);
+
+//parsing : valid_numbers
+int is_valid_number(char *s);
+int is_digit(char c);
+int ft_atoi(char *s, int *nb); // atoi katchecki int max and min , katstory result f adress dyal nb
 
 #endif

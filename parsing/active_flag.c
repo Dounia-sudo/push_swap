@@ -6,11 +6,34 @@
 /*   By: aybouarg <aybouarg@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 13:31:29 by aybouarg          #+#    #+#             */
-/*   Updated: 2026/12/12 14:41:29 by aybouarg         ###   ########.fr       */
+/*   Updated: 2026/12/12 17:06:42 by aybouarg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+
+int ft_strcmp(char *s1, char *s2)
+{
+    int i;
+
+    i = 0;
+    while (s1[i] && s2[i] && s1[i] == s2[i])
+        i++;
+    return (s1[i] - s2[i]);
+}
+
+int active_bench(char *s, t_flags *flag)
+{
+  if(ft_strcmp(s, "--bench") == 0)
+    flag->bench = 1;
+  else
+    return (0);
+  flag->c_bench += 1;
+  if(flag->c_bench > 1)
+    return (0);
+  else 
+    return (1);
+}
 
 int active_flag(char *s, t_flags *flag)
 {
@@ -33,25 +56,3 @@ int active_flag(char *s, t_flags *flag)
     return (1); // valid flag
 }
 
-int active_bench(char *s, t_flags *flag)
-{
-  if(ft_strcmp(s, "--bench") == 0)
-    flag->bench = 1;
-  else
-    return (0);
-  flag->c_bench += 1;
-  if(flag->c_bench > 1)
-    return (0);
-  else 
-    return (1);
-}
-
-int ft_strcmp(char *s1, char *s2)
-{
-    int i;
-
-    i = 0;
-    while (s1[i] && s2[i] && s1[i] == s2[i])
-        i++;
-    return (s1[i] - s2[i]);
-}
