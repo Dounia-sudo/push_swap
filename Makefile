@@ -1,7 +1,8 @@
 NAME = push_swap
 CC = cc
 CFLAGS = -Wall -Wextra -Werror -I.
-SRC = parsing/is_flag.c \
+SRC = parsing/flags_to_zero.c \
+			parsing/is_flag.c \
 			main.c
 
 OBJS = $(SRC:.c=.o)
