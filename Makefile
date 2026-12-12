@@ -1,0 +1,27 @@
+NAME = push_swap
+CC = cc
+CFLAGS = -Wall -Wextra -Werror -I.
+SRC = parsing/is_flag.c \
+			main.c
+
+OBJS = $(SRC:.c=.o)
+
+all : $(NAME)
+
+$(NAME) : $(OBJS)
+	$(CC) $(CFLAGS) $(OBJS) -o $(NAME)
+
+%.o : %.c push_swap.h
+	$(CC) $(CFLAGS) -c $< -o $@
+
+clean : 
+	rm -f $(OBJS)
+
+fclean : clean
+	rm -rf $(NAME)
+
+re : fclean all
+
+.PHONY : clean
+
+
