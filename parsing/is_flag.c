@@ -6,16 +6,15 @@
 /*   By: aybouarg <aybouarg@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 09:56:15 by aybouarg          #+#    #+#             */
-/*   Updated: 2026/12/12 17:22:17 by aybouarg         ###   ########.fr       */
+/*   Updated: 2026/12/14 11:31:32 by aybouarg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-//dima flags kaybdaw b --
-int is_flag(char *s)
+int	is_flag(char *s)
 {
-  if((s[0] == '-' && s[1] == '-') && (s[2] >= 'a' && s[2] <= 'z'))
-     return (1);
-  return (0);
+	if ((s[0] == '-' && s[1] == '-') && (s[2] >= 'a' && s[2] <= 'z'))
+		return (1);
+	return (0);
 }

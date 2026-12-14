@@ -6,34 +6,45 @@
 /*   By: aybouarg <aybouarg@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 10:03:32 by aybouarg          #+#    #+#             */
-/*   Updated: 2026/12/12 17:17:53 by aybouarg         ###   ########.fr       */
+/*   Updated: 2026/12/14 12:31:41 by aybouarg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int main(int ac, char **av)
+void  print_stack(t_lst *a)
 {
-  t_lst *a;
-  t_lst *b;
-  t_flags flag;
-  int i;
+  	printf("Stack a: ");
+  	while (a)
+  	{
+  		printf("[%d] -> ", a->value);
+  		a = a->next;
+  	}
+  	printf("NULL\n");
+}
 
-  i = 1;
-  a = NULL;
-  b = NULL;
-  flags_to_zero(&flag);
-  while(i < ac)
+int	main(int ac, char **av)
+{
+	t_lst	*a;
+	t_lst	*b;
+	t_flags	flag;
+	int		i;
+
+	i = 1;
+	a = NULL;
+	b = NULL;
+	flags_to_zero(&flag);
+	while (i < ac)
+	{
+		parse_arguments(av[i], &a, &flag);
+		i++;
+	}
+  if(is_dup_numbers(a))
   {
-    if(is_flag(av[i]))
-    {
-      if(!active_flag(av[i], &flag))
-        //error_free_lst();
-    }
-    else 
-    {
-      parse_numbers(av[i], &a);
-    }
-    i++;
+    free_list(&a);
+    write(2, "Error\n", 6);
+    exit(1);
   }
+  print_stack(a);
+  free_list(&a);
 }

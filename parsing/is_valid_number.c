@@ -12,24 +12,23 @@
 
 #include "push_swap.h"
 
-int is_digit(char c)
+int	is_digit(char c)
 {
-  return (c >= '0' && c <= '9');
+	return (c >= '0' && c <= '9');
 }
 
-int is_valid_number(char *s)
+int	is_valid_number(char *s)
 {
-  int i;
+	int	i;
 
-  i = 0;
-  if(s[i] == '-' || s[i] == '+')
-    i++;
-  while(s[i])
-  {
-    if(!is_digit(s[i]))
-      return (0);
-    i++;
-  }
-  return (1);
+	i = 0;
+	if (s[i] == '-' || s[i] == '+')
+		i++;
+	while (s[i])
+	{
+		if (!is_digit(s[i]))
+			return (0);
+		i++;
+	}
+	return (1);
 }
-

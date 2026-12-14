@@ -1,32 +1,26 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   parse_numbers.c                                    :+:      :+:    :+:   */
+/*   create_node.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: aybouarg <aybouarg@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/12 15:41:05 by aybouarg          #+#    #+#             */
-/*   Updated: 2026/12/12 17:14:03 by aybouarg         ###   ########.fr       */
+/*   Created: 2026/12/14 11:11:18 by aybouarg          #+#    #+#             */
+/*   Updated: 2026/12/14 11:17:50 by aybouarg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void  parse_numbers(char *s, t_lst **a)
+t_lst	*create_node(int value)
 {
-  char **arr;
-  int nb;
-  int i;
+	t_lst	*node;
 
-  i = 0;
-  arr = ft_split(s, ' ');
-  if (!arr || !arr[0]) // ila failat split fchi malloc or kan dak argmnt khawi "" wla fih gha spce " "
-    //error_free_all();
-  while(arr[i])
-  {
-    if(!is_valid_number(arr[i]) || !ft_atoi(arr[i], &nb))
-      //error_free_all();
-    i++;
-  }
-  //free_split();
+	node = malloc(sizeof(t_lst));
+	if (!node)
+		return (NULL);
+	node->value = value;
+	node->index = 0;
+	node->next = NULL;
+	return (node);
 }
