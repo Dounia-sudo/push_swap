@@ -13,7 +13,6 @@ SRC = parsing/flags_to_zero.c \
 			parsing/ft_split.c \
 			parsing/create_node.c \
 			parsing/add_back.c \
-			parsing/ft_memcpy.c \
 			main.c
 
 OBJS = $(SRC:.c=.o)

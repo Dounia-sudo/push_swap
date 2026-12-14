@@ -12,15 +12,15 @@
 
 #include "push_swap.h"
 
-void  print_stack(t_lst *a)
+void	print_stack(t_lst *a)
 {
-  	printf("Stack a: ");
-  	while (a)
-  	{
-  		printf("[%d] -> ", a->value);
-  		a = a->next;
-  	}
-  	printf("NULL\n");
+	printf("Stack a: ");
+	while (a)
+	{
+		printf("[%d] -> ", a->value);
+		a = a->next;
+	}
+	printf("NULL\n");
 }
 
 int	main(int ac, char **av)
@@ -39,12 +39,12 @@ int	main(int ac, char **av)
 		parse_arguments(av[i], &a, &flag);
 		i++;
 	}
-  if(is_dup_numbers(a))
-  {
-    free_list(&a);
-    write(2, "Error\n", 6);
-    exit(1);
-  }
-  print_stack(a);
-  free_list(&a);
+	if (is_dup_numbers(a))
+	{
+		free_list(&a);
+		write(2, "Error\n", 6);
+		exit(1);
+	}
+	print_stack(a);
+	free_list(&a);
 }

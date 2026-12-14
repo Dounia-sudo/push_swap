@@ -6,88 +6,92 @@
 /*   By: aybouarg <aybouarg@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 11:03:48 by aybouarg          #+#    #+#             */
-/*   Updated: 2026/12/14 11:41:26 by aybouarg         ###   ########.fr       */
+/*   Updated: 2026/12/14 14:20:29 by aybouarg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-size_t	ft_count_words(char const *s, char c)
+size_t	count_words(char const *s, char c)
 {
-	size_t	len;
+	size_t	n;
 	size_t	i;
 
-	len = 0;
+	n = 0;
 	i = 0;
 	while (s[i])
 	{
 		if (s[i] != c && (i == 0 || s[i - 1] == c))
-			len++;
+			n++;
 		i++;
 	}
-	return (len);
+	return (n);
 }
 
-size_t	ft_count_char(char const *s, char c)
+void	free_arr(char **arr, size_t j)
 {
-	size_t	len;
-
-	len = 0;
-	while (s[len] && s[len] != c)
-		len++;
-	return (len);
+	while (j > 0)
+	{
+		j--;
+		free(arr[j]);
+	}
+	free(arr);
 }
 
-char	*ft_dup_word(char const *s, char c, size_t *i)
+char	*dup_word(char const *s, size_t start, size_t end)
 {
-	size_t	len_char;
 	char	*word;
+	size_t	i;
 
-	len_char = ft_count_char(&s[*i], c);
-	word = malloc((len_char + 1) * sizeof(char));
+	word = malloc(end - start + 1);
 	if (!word)
 		return (NULL);
-	ft_memcpy(word, &s[*i], len_char);
-	word[len_char] = '\0';
-	*i += len_char;
+	i = 0;
+	while (start < end)
+		word[i++] = s[start++];
+	word[i] = '\0';
 	return (word);
 }
 
-char	**ft_fill_arr(char **new, char const *s, char c, size_t len_str)
+int	fill_words(char **arr, char const *s, char c)
 {
 	size_t	i;
 	size_t	j;
+	size_t	start;
 
 	i = 0;
 	j = 0;
-	while (j < len_str)
+	while (s[i])
 	{
-		while (s[i] && s[i] == c)
+		while (s[i] == c)
 			i++;
-		new[j] = ft_dup_word(s, c, &i);
-		if (!new[j])
+		start = i;
+		while (s[i] && s[i] != c)
+			i++;
+		if (i > start)
 		{
-			while (j > 0)
-				free(new[--j]);
-			free(new);
-			return (NULL);
+			arr[j++] = dup_word(s, start, i);
+			if (!arr[j - 1])
+			{
+				free_arr(arr, j);
+				return (0);
+			}
 		}
-		j++;
 	}
-	new[j] = NULL;
-	return (new);
+	arr[j] = NULL;
+	return (1);
 }
 
 char	**ft_split(char const *s, char c)
 {
-	char	**new;
-	size_t	len_str;
+	char	**arr;
 
 	if (!s)
 		return (NULL);
-	len_str = ft_count_words(s, c);
-	new = malloc((len_str + 1) * sizeof(char *));
-	if (!new)
+	arr = malloc((count_words(s, c) + 1) * sizeof(char *));
+	if (!arr)
 		return (NULL);
-	return (ft_fill_arr(new, s, c, len_str));
+	if (!fill_words(arr, s, c))
+		return (NULL);
+	return (arr);
 }
