@@ -6,7 +6,7 @@
 /*   By: aybouarg <aybouarg@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 13:20:53 by aybouarg          #+#    #+#             */
-/*   Updated: 2026/12/16 14:29:46 by aybouarg         ###   ########.fr       */
+/*   Updated: 2026/12/16 15:18:33 by aybouarg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@ void  radix_sort(t_lst **a, t_lst **b, int size)
     i = 0;
     while(i < size)
     {
-      if(((*a)->index >> n) & 1 == 0)
+      if((((*a)->index >> n) & 1) == 0)
         pb(a, b);
       else 
         ra(a);
@@ -43,7 +43,7 @@ void  radix_sort(t_lst **a, t_lst **b, int size)
     }
     while(*b)
       pa(a, b);
-    bits--;
+    max_bit--;
     n++;
   }
 }
