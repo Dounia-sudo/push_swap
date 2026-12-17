@@ -3,27 +3,63 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aybouarg <aybouarg@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: dobouani <dobouani@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/12 10:05:24 by aybouarg          #+#    #+#             */
-/*   Updated: 2026/12/12 16:58:53 by aybouarg         ###   ########.fr       */
+/*   Created: 2026/12/15 18:23:30 by dobouani          #+#    #+#             */
+/*   Updated: 2026/12/17 21:59:38 by dobouani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef PUSH_SWAP_H
-#define PUSH_SWAP_H
+# ifndef PUSH_SWAP_H
+#  define PUSH_SWAP_H
 
-#include <stdio.h>
-#include <stdlib.h>
-#include <unistd.h>
+# include<stdlib.h>
+# include<stddef.h>
 
+typedef struct  s_stack
+{
+    int value;
+    struct s_stack *next ;
+}t_stack ;
 
 typedef struct s_lst
 {
-  int value;
-  int index;
-  struct s_lst *next;
-} t_lst;
+	int				value;
+	int				index;
+	struct s_lst	*next;
+}t_lst;
+t_stack *new_node(int value);
+void    add_back(t_stack **stack, t_stack *new);
+int stack_size(t_stack *stack);
+void    free_stack(t_stack **stack);
+void    ss(t_stack **a, t_stack **b);
+void    sa(t_stack **a);
+void    sb(t_stack **b);
+void    swap(t_stack **stack);
+void    pa(t_stack **a, t_stack **b);
+void    pb(t_stack **a, t_stack **b);
+void    push(t_stack **dest, t_stack **src);
+void    rotate(t_stack **stack);
+void    ra(t_stack **a);
+void    rb(t_stack **b);
+void    rr(t_stack **a, t_stack **b);
+void    reverse_rotate(t_stack **stack);
+void    rra(t_stack **a);
+void    rrb(t_stack **b);
+void    rrr(t_stack **a, t_stack **b);
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 typedef struct s_flags
 {
@@ -51,4 +87,4 @@ int is_valid_number(char *s);
 int is_digit(char c);
 int ft_atoi(char *s, int *nb); // atoi katchecki int max and min , katstory result f adress dyal nb
 
-#endif
+# endif
