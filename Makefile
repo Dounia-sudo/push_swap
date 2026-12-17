@@ -6,7 +6,6 @@ SRC = parsing/flags_to_zero.c \
 			parsing/active_flag.c \
 			parsing/is_valid_number.c \
 			parsing/ft_atoi.c \
-			parsing/parse_numbers.c \
 			stack_init.c\
 			operations/rotate.c\
 			operations/reverse_rotate.c\
