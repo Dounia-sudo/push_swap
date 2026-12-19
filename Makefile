@@ -5,8 +5,13 @@ SRC = parsing/flags_to_zero.c \
 			parsing/is_flag.c \
 			parsing/active_flag.c \
 			parsing/is_valid_number.c \
+			parsing/is_dup_numbers.c \
 			parsing/ft_atoi.c \
-			stack_init.c\
+			parsing/parse_arguments.c \
+			parsing/error_free_all.c \
+			parsing/add_number.c \
+			parsing/ft_split.c \
+			stack_init.c \
 			operations/rotate.c\
 			operations/reverse_rotate.c\
 			operations/swap.c\

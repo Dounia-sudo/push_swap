@@ -3,53 +3,37 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: dobouani <dobouani@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: aybouarg <aybouarg@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/17 15:59:36 by dobouani          #+#    #+#             */
-/*   Updated: 2026/12/19 16:36:14 by dobouani         ###   ########.fr       */
+/*   Created: 2026/12/12 10:03:32 by aybouarg          #+#    #+#             */
+/*   Updated: 2026/12/19 14:55:43 by aybouarg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-#include <stdio.h>
 
-int main(int ac, char **av)
+int	main(int ac, char **av)
 {
-  (void)ac;
-  (void)av;
-  t_stack *a;
-  t_stack *b;
+	t_stack	*a;
+	t_stack	*b;
+	t_flags	flag;
+	int		i;
 
-  a = NULL;
-
-  a = new_node(1);
-  b = new_node(2);
-
-  add_back(&a, b);
-
-  sa(&a);
-while(a)
-{
-  printf("%d\n", a->value);
-  a = a->next;
+	i = 1;
+	a = NULL;
+	b = NULL;
+	flags_to_zero(&flag);
+	while (i < ac)
+	{
+		parse_arguments(av[i], &a, &flag);
+		i++;
+	}
+	if (is_dup_numbers(a))
+	{
+		free_stack(&a);
+		write(2, "Error\n", 6);
+		exit(1);
+	}
+	// print_stack(a);
+	free_stack(&a);
 }
-
-  return (0);
-}
-
-/**/
-// flags_to_zero(&flag);
-// while(i < ac)
-//{
-//  if(is_flag(av[i]))
-//
-// if(!active_flag(av[i], &flag))
-//// error_free_lst();
-//}
-// else
-//{
-//  parse_numbers(av[i], &a);
-//}
-// i++;
-//}
-//}

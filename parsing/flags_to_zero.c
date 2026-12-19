@@ -12,14 +12,13 @@
 
 #include "push_swap.h"
 
-void  flags_to_zero(t_flags *flag)
+void	flags_to_zero(t_flags *flag)
 {
-  flag->simple = 0;
-  flag->medium = 0;
-  flag->complex = 0;
-  flag->adaptive = 0;
-  flag->bench = 0;
-
-  flag->c_flags = 0;
-  flag->c_bench = 0;
+	flag->simple = 0;
+	flag->medium = 0;
+	flag->complex = 0;
+	flag->adaptive = 0;
+	flag->bench = 0;
+	flag->c_flags = 0;
+	flag->c_bench = 0;
 }
