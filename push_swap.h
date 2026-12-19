@@ -6,7 +6,7 @@
 /*   By: dobouani <dobouani@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 18:23:30 by dobouani          #+#    #+#             */
-/*   Updated: 2026/12/17 21:59:38 by dobouani         ###   ########.fr       */
+/*   Updated: 2026/12/19 14:38:35 by dobouani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,7 @@
 
 # include<stdlib.h>
 # include<stddef.h>
+#include<unistd.h>
 
 typedef struct  s_stack
 {
@@ -22,12 +23,7 @@ typedef struct  s_stack
     struct s_stack *next ;
 }t_stack ;
 
-typedef struct s_lst
-{
-	int				value;
-	int				index;
-	struct s_lst	*next;
-}t_lst;
+
 t_stack *new_node(int value);
 void    add_back(t_stack **stack, t_stack *new);
 int stack_size(t_stack *stack);
@@ -36,23 +32,6 @@ void    ss(t_stack **a, t_stack **b);
 void    sa(t_stack **a);
 void    sb(t_stack **b);
 void    swap(t_stack **stack);
-void    pa(t_stack **a, t_stack **b);
-void    pb(t_stack **a, t_stack **b);
-void    push(t_stack **dest, t_stack **src);
-void    rotate(t_stack **stack);
-void    ra(t_stack **a);
-void    rb(t_stack **b);
-void    rr(t_stack **a, t_stack **b);
-void    reverse_rotate(t_stack **stack);
-void    rra(t_stack **a);
-void    rrb(t_stack **b);
-void    rrr(t_stack **a, t_stack **b);
-
-
-
-
-
-
 
 
 

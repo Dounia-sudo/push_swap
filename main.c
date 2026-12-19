@@ -6,7 +6,7 @@
 /*   By: dobouani <dobouani@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 15:59:36 by dobouani          #+#    #+#             */
-/*   Updated: 2026/12/17 22:22:12 by dobouani         ###   ########.fr       */
+/*   Updated: 2026/12/19 16:36:14 by dobouani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,25 +19,20 @@ int main(int ac, char **av)
   (void)av;
   t_stack *a;
   t_stack *b;
-  t_stack *c;
-  t_stack *f;
 
   a = NULL;
 
   a = new_node(1);
-  c = new_node(2);
+  b = new_node(2);
 
-  add_back(&a, c);
+  add_back(&a, b);
 
-  b = new_node(3);
-  f = new_node(5);
-
-  add_back(&b, f);
-  pb(&a, &b);
-  pa(&a, &b);
-
-  printf("%d", a->value);
-  printf("\n %d", b->value);
+  sa(&a);
+while(a)
+{
+  printf("%d\n", a->value);
+  a = a->next;
+}
 
   return (0);
 }
