@@ -6,15 +6,15 @@
 /*   By: aybouarg <aybouarg@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 12:23:15 by aybouarg          #+#    #+#             */
-/*   Updated: 2026/12/14 12:28:10 by aybouarg         ###   ########.fr       */
+/*   Updated: 2026/12/19 14:40:49 by aybouarg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	is_dup_numbers(t_lst *a)
+int	is_dup_numbers(t_stack *a)
 {
-	t_lst	*curr;
+	t_stack	*curr;
 
 	while (a)
 	{

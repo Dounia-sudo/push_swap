@@ -6,7 +6,7 @@
 /*   By: aybouarg <aybouarg@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 10:39:55 by aybouarg          #+#    #+#             */
-/*   Updated: 2026/12/14 12:20:54 by aybouarg         ###   ########.fr       */
+/*   Updated: 2026/12/19 14:38:49 by aybouarg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,22 +25,22 @@ void	free_split(char **arr)
 	free(arr);
 }
 
-void	free_list(t_lst **a)
+void	free_stack(t_stack **stack)
 {
-	t_lst	*tmp;
+	t_stack	*tmp;
 
-	while (*a)
+	while (*stack)
 	{
-		tmp = (*a)->next;
-		free(*a);
-		*a = tmp;
+		tmp = (*stack)->next;
+		free(*stack);
+		*stack = tmp;
 	}
 }
 
-void	error_free_all(t_lst **a, char **arr)
+void	error_free_all(t_stack **stack, char **arr)
 {
 	free_split(arr);
-	free_list(a);
+	free_stack(stack);
 	write(2, "Error\n", 6);
 	exit(1);
 }

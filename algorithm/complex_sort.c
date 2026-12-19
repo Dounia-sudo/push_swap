@@ -12,38 +12,38 @@
 
 #include "push_swap.h"
 
-int count_bits(int nb)
+int	count_bits(int nb)
 {
-  int bits;
+	int	bits;
 
-  bits = 0;
-  while((nb >> bits) != 0)
-    bits++;
-  return (bits);
+	bits = 0;
+	while ((nb >> bits) != 0)
+		bits++;
+	return (bits);
 }
 
-void  radix_sort(t_lst **a, t_lst **b, int size)
+void	radix_sort(t_lst **a, t_lst **b, int size)
 {
-  int max_bit;
-  int n;
-  int i;
+	int	max_bit;
+	int	n;
+	int	i;
 
-  n = 0;
-  max_bit = count_bits(size - 1);
-  while(max_bit > 0)
-  {
-    i = 0;
-    while(i < size)
-    {
-      if((((*a)->index >> n) & 1) == 0)
-        pb(a, b);
-      else 
-        ra(a);
-      i++;
-    }
-    while(*b)
-      pa(a, b);
-    max_bit--;
-    n++;
-  }
+	n = 0;
+	max_bit = count_bits(size - 1);
+	while (max_bit > 0)
+	{
+		i = 0;
+		while (i < size)
+		{
+			if ((((*a)->index >> n) & 1) == 0)
+				pb(a, b);
+			else
+				ra(a);
+			i++;
+		}
+		while (*b)
+			pa(a, b);
+		max_bit--;
+		n++;
+	}
 }

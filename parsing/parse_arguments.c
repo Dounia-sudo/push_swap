@@ -6,13 +6,13 @@
 /*   By: aybouarg <aybouarg@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 09:58:17 by aybouarg          #+#    #+#             */
-/*   Updated: 2026/12/14 10:51:11 by aybouarg         ###   ########.fr       */
+/*   Updated: 2026/12/19 14:41:21 by aybouarg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	parse_arguments(char *s, t_lst **a, t_flags *flag)
+void	parse_arguments(char *s, t_stack **a, t_flags *flag)
 {
 	char	**arr;
 	int		nb;

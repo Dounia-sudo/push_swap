@@ -6,23 +6,22 @@
 /*   By: aybouarg <aybouarg@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 10:05:24 by aybouarg          #+#    #+#             */
-/*   Updated: 2026/12/14 14:08:06 by aybouarg         ###   ########.fr       */
+/*   Updated: 2026/12/19 14:53:13 by aybouarg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
-# include <stdio.h>
 # include <stdlib.h>
 # include <unistd.h>
 
-typedef struct s_lst
+typedef struct s_stack
 {
 	int				value;
 	int				index;
-	struct s_lst	*next;
-}					t_lst;
+	struct s_stack	*next;
+}					t_stack;
 
 typedef struct s_flags
 {
@@ -36,19 +35,40 @@ typedef struct s_flags
 	int				c_bench;
 }					t_flags;
 
+// operations swap
+void				swap(t_stack **stack);
+void				sa(t_stack **a);
+void				sb(t_stack **b);
+void				ss(t_stack **a, t_stack **b);
+// operations push
+void				push(t_stack **dest, t_stack **src);
+void				pa(t_stack **a, t_stack **b);
+void				pb(t_stack **a, t_stack **b);
+// operations rotate
+void				rotate(t_stack **stack);
+void				ra(t_stack **a);
+void				rb(t_stack **b);
+void				rr(t_stack **a, t_stack **b);
+// operations reverse rotate
+void				reverse_rotate(t_stack **stack);
+void				rra(t_stack **a);
+void				rrb(t_stack **b);
+void				rrr(t_stack **a, t_stack **b);
+
 // creat stack utils
-t_lst				*create_node(int value);
-void				add_back(t_lst **a, t_lst *node);
+t_stack				*new_node(int value);
+void				add_back(t_stack **a, t_stack *new);
+int					stack_size(t_stack *stack);
 
 // Error and free
-void				error_free_all(t_lst **a, char **arr);
-void				free_list(t_lst **a);
+void				error_free_all(t_stack **a, char **arr);
+void				free_stack(t_stack **a);
 void				free_split(char **arr);
 
 // parsing
-void				parse_arguments(char *s, t_lst **a, t_flags *flag);
-void				add_number(t_lst **a, int nb, char **arr);
-int					is_dup_numbers(t_lst *a);
+void				parse_arguments(char *s, t_stack **a, t_flags *flag);
+void				add_number(t_stack **a, int nb, char **arr);
+int					is_dup_numbers(t_stack *a);
 
 // parsing : flags
 void				flags_to_zero(t_flags *flag);

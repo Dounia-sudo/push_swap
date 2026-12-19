@@ -11,8 +11,11 @@ SRC = parsing/flags_to_zero.c \
 			parsing/error_free_all.c \
 			parsing/add_number.c \
 			parsing/ft_split.c \
-			parsing/create_node.c \
-			parsing/add_back.c \
+			stack_init.c \
+			operations/rotate.c\
+			operations/reverse_rotate.c\
+			operations/swap.c\
+			operations/push.c \
 			main.c
 
 OBJS = $(SRC:.c=.o)
