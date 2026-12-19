@@ -6,7 +6,7 @@
 /*   By: dobouani <dobouani@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 18:20:35 by dobouani          #+#    #+#             */
-/*   Updated: 2026/12/17 22:36:01 by dobouani         ###   ########.fr       */
+/*   Updated: 2026/12/19 21:08:46 by dobouani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,14 +31,14 @@ void      rotate(t_stack **stack)
 void    ra(t_stack **a)
 {
     rotate(a);
-    write(1,"ra/n",3);
+    write(1,"ra\n",3);
 
 }
 
 void    rb(t_stack **b)
 {
     rotate(b);
-    write(1,"rb/n",3);
+    write(1,"rb\n",3);
 
 }
 
@@ -46,6 +46,6 @@ void    rr(t_stack **a, t_stack **b)
 {
     rotate(a);
     rotate(b);
-    write(1,"rr/n",3);
+    write(1,"rr\n",3);
 
 }
