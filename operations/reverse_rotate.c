@@ -6,7 +6,7 @@
 /*   By: dobouani <dobouani@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 21:01:37 by dobouani          #+#    #+#             */
-/*   Updated: 2026/12/19 14:21:35 by aybouarg         ###   ########.fr       */
+/*   Updated: 2026/12/19 17:54:25 by aybouarg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,18 +33,18 @@ void	reverse_rotate(t_stack **stack)
 void	rra(t_stack **a)
 {
 	reverse_rotate(a);
-	write(1, "rra/n", 4);
+	write(1, "rra\n", 4);
 }
 
 void	rrb(t_stack **b)
 {
 	reverse_rotate(b);
-	write(1, "rrb/n", 4);
+	write(1, "rrb\n", 4);
 }
 
 void	rrr(t_stack **a, t_stack **b)
 {
 	reverse_rotate(a);
 	reverse_rotate(b);
-	write(1, "rrr/n", 4);
+	write(1, "rrr\n", 4);
 }
