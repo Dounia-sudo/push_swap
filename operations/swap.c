@@ -6,21 +6,25 @@
 /*   By: dobouani <dobouani@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 15:27:11 by dobouani          #+#    #+#             */
-/*   Updated: 2026/12/19 15:02:27 by aybouarg         ###   ########.fr       */
+/*   Updated: 2026/12/19 16:42:49 by aybouarg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	swap(t_stack **stack)
+void    swap(t_stack **stack)
 {
-	t_stack	*tmp;
-
-	if (!stack || !*stack || !(*stack)->next)
-		return ;
-	tmp = (*stack);
-	(*stack) = (*stack)->next;
-	(*stack)->next = tmp;
+    t_stack *node1;
+    t_stack *node2;
+    
+    if (!stack || !*stack || !(*stack)->next)
+        return;
+    node1 = (*stack);
+    node2 = node1->next;
+    
+    node1->next = node2->next;
+    node2->next = node1;
+    (*stack) = node2;
 }
 
 void	sa(t_stack **a)
