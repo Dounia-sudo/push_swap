@@ -6,22 +6,11 @@
 /*   By: aybouarg <aybouarg@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 10:03:32 by aybouarg          #+#    #+#             */
-/*   Updated: 2026/12/14 12:31:41 by aybouarg         ###   ########.fr       */
+/*   Updated: 2026/12/19 13:50:45 by aybouarg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-
-void	print_stack(t_lst *a)
-{
-	printf("Stack a: ");
-	while (a)
-	{
-		printf("[%d] -> ", a->value);
-		a = a->next;
-	}
-	printf("NULL\n");
-}
 
 int	main(int ac, char **av)
 {
