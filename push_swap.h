@@ -6,7 +6,7 @@
 /*   By: aybouarg <aybouarg@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 10:05:24 by aybouarg          #+#    #+#             */
-/*   Updated: 2026/12/19 14:53:13 by aybouarg         ###   ########.fr       */
+/*   Updated: 2026/12/20 18:47:10 by aybouarg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,7 @@
 
 # include <stdlib.h>
 # include <unistd.h>
+# include <stdio.h>
 
 typedef struct s_stack
 {
@@ -34,6 +35,8 @@ typedef struct s_flags
 	int				c_flags;
 	int				c_bench;
 }					t_flags;
+
+void ft_index(t_stack *a);
 
 // operations swap
 void				swap(t_stack **stack);

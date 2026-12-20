@@ -6,7 +6,7 @@
 /*   By: aybouarg <aybouarg@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 10:03:32 by aybouarg          #+#    #+#             */
-/*   Updated: 2026/12/19 14:55:43 by aybouarg         ###   ########.fr       */
+/*   Updated: 2026/12/20 18:50:15 by aybouarg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,6 +34,11 @@ int	main(int ac, char **av)
 		write(2, "Error\n", 6);
 		exit(1);
 	}
-	// print_stack(a);
+	ft_index(a);
+	while (a)
+	{
+		printf("value->%d index->[%d] ", a->value, a->index);
+		a = a->next;
+	}
 	free_stack(&a);
 }

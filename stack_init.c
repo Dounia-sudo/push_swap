@@ -6,7 +6,7 @@
 /*   By: dobouani <dobouani@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 18:23:17 by dobouani          #+#    #+#             */
-/*   Updated: 2026/12/19 14:35:44 by aybouarg         ###   ########.fr       */
+/*   Updated: 2026/12/20 18:37:54 by aybouarg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,4 +52,26 @@ int	stack_size(t_stack *stack)
 		i++;
 	}
 	return (i);
+}
+
+void	ft_index(t_stack *a)
+{
+	t_stack	*curr;
+	t_stack	*tmp;
+	int		i;
+
+	curr = a;
+	while (curr)
+	{
+		i = 0;
+		tmp = a;
+		while (tmp)
+		{
+			if (curr->value > tmp->value)
+				i++;
+			tmp = tmp->next;
+		}
+		curr->index = i;
+		curr = curr->next;
+	}
 }
