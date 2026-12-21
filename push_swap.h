@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aybouarg <aybouarg@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: dobouani <dobouani@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 10:05:24 by aybouarg          #+#    #+#             */
-/*   Updated: 2026/12/20 18:47:10 by aybouarg         ###   ########.fr       */
+/*   Updated: 2026/12/21 20:51:58 by dobouani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -91,5 +91,11 @@ char				*dup_word(char const *s, size_t start, size_t end);
 void				free_arr(char **arr, size_t j);
 size_t				count_words(char const *s, char c);
 int					fill_words(char **arr, char const *s, char c);
+
+void    swap_three(t_stack **a);
+t_stack *min(t_stack **a);
+void    swap_four(t_stack **a, t_stack **b);
+void    swap_five(t_stack **a, t_stack **b);
+
 
 #endif
