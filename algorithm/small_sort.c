@@ -6,7 +6,7 @@
 /*   By: dobouani <dobouani@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 15:03:35 by dobouani          #+#    #+#             */
-/*   Updated: 2026/12/22 15:38:56 by dobouani         ###   ########.fr       */
+/*   Updated: 2026/12/22 16:19:41 by dobouani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,12 +24,12 @@ void	swap_three(t_stack **a)
 		sa(a);
 }
 
-t_stack	*min(t_stack *a)
+t_stack *min(t_stack **a)
 {
 	t_stack	*min;
 	t_stack	*current;
 
-	current = a;
+	current = (*a);
 	min = current;
 	while (current)
 	{

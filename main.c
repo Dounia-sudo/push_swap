@@ -39,14 +39,6 @@ int	main(int ac, char **av)
 		exit(1);
 	}
 	ft_index(a);
-<<<<<<< HEAD
-	while (a)
-	{
-		printf("value->%d index->[%d] ", a->value, a->index);
-		a = a->next;
-	}
-=======
 	tiny_sort(&a, &b, &flag);
->>>>>>> origin/aybouarg
 	free_stack(&a);
 }
