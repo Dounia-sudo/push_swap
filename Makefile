@@ -16,6 +16,7 @@ SRC = parsing/flags_to_zero.c \
 			operations/reverse_rotate.c\
 			operations/swap.c\
 			operations/push.c \
+			tiny_sort.c \
 			main.c
 
 OBJS = $(SRC:.c=.o)
@@ -37,5 +38,4 @@ fclean : clean
 re : fclean all
 
 .PHONY : clean
-
 
