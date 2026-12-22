@@ -6,20 +6,16 @@
 /*   By: dobouani <dobouani@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 10:05:24 by aybouarg          #+#    #+#             */
-<<<<<<< HEAD
-/*   Updated: 2026/12/21 20:51:58 by dobouani         ###   ########.fr       */
-=======
-/*   Updated: 2026/12/22 11:01:58 by aybouarg         ###   ########.fr       */
->>>>>>> origin/aybouarg
+/*   Updated: 2026/12/22 16:02:32 by dobouani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
 # include <stdlib.h>
 # include <unistd.h>
 # include <stdio.h>
+# include <stddef.h>
 
 typedef struct s_stack
 {
@@ -96,18 +92,12 @@ void				free_arr(char **arr, size_t j);
 size_t				count_words(char const *s, char c);
 int					fill_words(char **arr, char const *s, char c);
 
-<<<<<<< HEAD
-=======
 //sort_stack
->>>>>>> origin/aybouarg
 void    swap_three(t_stack **a);
 t_stack *min(t_stack **a);
 void    swap_four(t_stack **a, t_stack **b);
 void    swap_five(t_stack **a, t_stack **b);
-<<<<<<< HEAD
-=======
 void    tiny_sort(t_stack **a, t_stack **b, t_flags *flag);
->>>>>>> origin/aybouarg
-
+void	simple_sort(t_stack **a, t_stack **b);
 
 #endif

@@ -77,7 +77,7 @@ void	tiny_sort(t_stack **a, t_stack **b, t_flags *flag)
 	size = stack_size(*a);
 	disorder = calculate_disorder(*a);
 	if (flag->simple)
-		// simple_sort();
+		simple_sort(a,b);
 	else if (flag->medium)
 		// medium_sort();
 	else if (flag->complex)
