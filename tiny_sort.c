@@ -78,7 +78,9 @@ void	tiny_sort(t_stack **a, t_stack **b, t_flags *flag)
 		// medium_sort();
 	else if (flag->complex)
 		// complex_sort();
-	else
+	else if (flag ->adaptive)
+		// adaptive_sort();
+	else 
 		// adaptive_sort();
 	if (flag->bench)
 		// benchmark();
