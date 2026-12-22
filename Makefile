@@ -16,6 +16,10 @@ SRC = parsing/flags_to_zero.c \
 			operations/reverse_rotate.c\
 			operations/swap.c\
 			operations/push.c \
+			algorithm/calculate_disorder.c \
+			algorithm/small_sort.c \
+			algorithm/adaptive_sort.c \
+			algorithm/complex_sort.c \
 			tiny_sort.c \
 			main.c
 

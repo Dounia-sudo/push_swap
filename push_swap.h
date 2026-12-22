@@ -6,16 +6,16 @@
 /*   By: aybouarg <aybouarg@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 10:05:24 by aybouarg          #+#    #+#             */
-/*   Updated: 2026/12/22 11:01:58 by aybouarg         ###   ########.fr       */
+/*   Updated: 2026/12/22 15:56:41 by aybouarg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
+# include <stdio.h>
 # include <stdlib.h>
 # include <unistd.h>
-# include <stdio.h>
 
 typedef struct s_stack
 {
@@ -36,7 +36,7 @@ typedef struct s_flags
 	int				c_bench;
 }					t_flags;
 
-void ft_index(t_stack *a);
+void				ft_index(t_stack *a);
 
 // operations swap
 void				swap(t_stack **stack);
@@ -92,12 +92,13 @@ void				free_arr(char **arr, size_t j);
 size_t				count_words(char const *s, char c);
 int					fill_words(char **arr, char const *s, char c);
 
-//sort_stack
-void    swap_three(t_stack **a);
-t_stack *min(t_stack **a);
-void    swap_four(t_stack **a, t_stack **b);
-void    swap_five(t_stack **a, t_stack **b);
-void    tiny_sort(t_stack **a, t_stack **b, t_flags *flag);
-
+// sort_stack
+void				swap_three(t_stack **a);
+t_stack				*min(t_stack **a);
+void				swap_four(t_stack **a, t_stack **b);
+void				swap_five(t_stack **a, t_stack **b);
+void				tiny_sort(t_stack **a, t_stack **b, t_flags *flag);
+void				adaptive_sort(t_stack **a, t_stack **b, int size);
+double      calculate_disorder(t_stack *a);
 
 #endif
