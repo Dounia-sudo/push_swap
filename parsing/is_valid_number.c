@@ -6,7 +6,7 @@
 /*   By: aybouarg <aybouarg@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 16:46:39 by aybouarg          #+#    #+#             */
-/*   Updated: 2026/12/21 18:51:12 by aybouarg         ###   ########.fr       */
+/*   Updated: 2026/12/24 15:22:47 by aybouarg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,11 @@ int	is_valid_number(char *s)
 
 	i = 0;
 	if (s[i] == '-' || s[i] == '+')
-		i++;
+  {
+    i++;
+    if(!s[i])
+      return (0);
+  }
 	while (s[i])
 	{
 		if (!is_digit(s[i]))

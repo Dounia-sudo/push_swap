@@ -11,7 +11,6 @@ SRC = parsing/flags_to_zero.c \
 			parsing/error_free_all.c \
 			parsing/add_number.c \
 			parsing/ft_split.c \
-			stack_init.c \
 			operations/rotate.c\
 			operations/reverse_rotate.c\
 			operations/swap.c\
@@ -20,7 +19,12 @@ SRC = parsing/flags_to_zero.c \
 			algorithm/small_sort.c \
 			algorithm/adaptive_sort.c \
 			algorithm/complex_sort.c \
+			algorithm/medium_sort.c \
+			algorithm/simple_sort.c \
+			bench/benchmark.c \
+			bench/ft_printf.c \
 			tiny_sort.c \
+			stack_init.c \
 			main.c
 
 OBJS = $(SRC:.c=.o)

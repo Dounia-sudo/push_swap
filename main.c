@@ -6,7 +6,7 @@
 /*   By: aybouarg <aybouarg@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 10:03:32 by aybouarg          #+#    #+#             */
-/*   Updated: 2026/12/22 11:07:12 by aybouarg         ###   ########.fr       */
+/*   Updated: 2026/12/24 10:45:23 by aybouarg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,12 +17,13 @@ int	main(int ac, char **av)
 	t_stack	*a;
 	t_stack	*b;
 	t_flags	flag;
+  t_bnch bnch;
 	int		i;
 
 	i = 1;
 	a = NULL;
 	b = NULL;
-	flags_to_zero(&flag);
+	flags_to_zero(&flag, &bnch);
 	while (i < ac)
 	{
 		parse_arguments(av[i], &a, &flag);
@@ -35,6 +36,6 @@ int	main(int ac, char **av)
 		exit(1);
 	}
 	ft_index(a);
-	tiny_sort(&a, &b, &flag);
+	tiny_sort(&a, &b, &flag, &bnch);
 	free_stack(&a);
 }

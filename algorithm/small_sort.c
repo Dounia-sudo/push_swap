@@ -6,30 +6,30 @@
 /*   By: dobouani <dobouani@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 15:03:35 by dobouani          #+#    #+#             */
-/*   Updated: 2026/12/22 15:08:33 by aybouarg         ###   ########.fr       */
+/*   Updated: 2026/12/24 11:31:01 by aybouarg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	swap_three(t_stack **a)
+void	swap_three(t_stack **a, t_bnch *bnch)
 {
 	if ((*a)->value > (*a)->next->value
 		&& (*a)->value > (*a)->next->next->value)
-		ra(a);
+		ra(a, bnch);
 	else if ((*a)->next->value > (*a)->value
 		&& (*a)->next->value > (*a)->next->next->value)
-		rra(a);
+		rra(a, bnch);
 	if ((*a)->value > (*a)->next->value)
-		sa(a);
+		sa(a, bnch);
 }
 
-t_stack	*min(t_stack **a)
+t_stack	*min(t_stack *a)
 {
 	t_stack	*min;
 	t_stack	*current;
 
-	current = (*a);
+	current = a;
 	min = current;
 	while (current)
 	{
@@ -39,26 +39,27 @@ t_stack	*min(t_stack **a)
 	}
 	return (min);
 }
-void	swap_four(t_stack **a, t_stack **b)
+
+void	swap_four(t_stack **a, t_stack **b, t_bnch *bnch)
 {
 	t_stack	*small_n;
 
-	small_n = min(a);
+	small_n = min(*a);
 	while ((*a) != small_n)
-		ra(a);
-	pb(a, b);
-	swap_three(a);
-	pa(a, b);
+		ra(a, bnch);
+	pb(a, b, bnch);
+	swap_three(a, bnch);
+	pa(a, b, bnch);
 }
 
-void	swap_five(t_stack **a, t_stack **b)
+void	swap_five(t_stack **a, t_stack **b, t_bnch *bnch)
 {
 	t_stack	*small;
 
-	small = min(a);
+	small = min(*a);
 	while ((*a) != small)
-		ra(a);
-	pb(a, b);
-	swap_four(a, b);
-	pa(a, b);
+		ra(a, bnch);
+	pb(a, b, bnch);
+	swap_four(a, b, bnch);
+	pa(a, b, bnch);
 }

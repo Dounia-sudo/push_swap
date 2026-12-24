@@ -6,7 +6,7 @@
 /*   By: dobouani <dobouani@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 15:27:11 by dobouani          #+#    #+#             */
-/*   Updated: 2026/12/19 17:55:44 by aybouarg         ###   ########.fr       */
+/*   Updated: 2026/12/24 11:28:15 by aybouarg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,21 +26,27 @@ void	swap(t_stack **stack)
 	(*stack) = node2;
 }
 
-void	sa(t_stack **a)
+void	sa(t_stack **a, t_bnch *bnch)
 {
 	swap(a);
 	write(1, "sa\n", 3);
+  bnch->total_ops++;
+  bnch->sa++;
 }
 
-void	sb(t_stack **b)
+void	sb(t_stack **b, t_bnch *bnch)
 {
 	swap(b);
 	write(1, "sb\n", 3);
+  bnch->total_ops++;
+  bnch->sb++;
 }
 
-void	ss(t_stack **a, t_stack **b)
+void	ss(t_stack **a, t_stack **b, t_bnch *bnch)
 {
 	swap(a);
 	swap(b);
 	write(1, "ss\n", 3);
+  bnch->total_ops++;
+  bnch->ss++;
 }

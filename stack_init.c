@@ -6,7 +6,7 @@
 /*   By: dobouani <dobouani@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 18:23:17 by dobouani          #+#    #+#             */
-/*   Updated: 2026/12/20 18:37:54 by aybouarg         ###   ########.fr       */
+/*   Updated: 2026/12/24 11:33:51 by aybouarg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,4 +74,15 @@ void	ft_index(t_stack *a)
 		curr->index = i;
 		curr = curr->next;
 	}
+}
+
+int     is_sorted(t_stack *a)
+{
+    while(a && a->next)
+    {
+        if (a-> value > a->next->value)
+            return (0);
+        a = a->next;
+    }
+    return (1);
 }

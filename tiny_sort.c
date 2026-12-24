@@ -6,29 +6,38 @@
 /*   By: dobouani <dobouani@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 16:43:29 by dobouani          #+#    #+#             */
-/*   Updated: 2026/12/22 15:48:17 by aybouarg         ###   ########.fr       */
+/*   Updated: 2026/12/24 16:02:07 by aybouarg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	tiny_sort(t_stack **a, t_stack **b, t_flags *flag)
+void	tiny_sort(t_stack **a, t_stack **b, t_flags *flag, t_bnch *bnch)
 {
-	size_t	size;
+	int	size;
+	double	disorder;
 
-	if (!a || !*a)
+  if (!a || !*a)
+		  return ;
+  disorder = calculate_disorder(*a);
+  if(is_sorted(*a))
+  {
+    if(flag->bench)
+      benchmark(disorder, flag, bnch);
 		return ;
+
+  }
 	size = stack_size(*a);
 	if (flag->simple)
-		// simple_sort();
+		simple_sort(a, b, bnch);
 	else if (flag->medium)
-		// medium_sort();
+		medium_sort();
 	else if (flag->complex)
-		  complex_sort(a, b, size);
-  else if(flag->adaptive)
-      adaptive_sort(a, b, size);
+		complex_sort(a, b, size, bnch);
+	else if (flag->adaptive)
+		adaptive_sort(a, b, size, bnch);
 	else
-		  adaptive_sort(a, b, size);
+		adaptive_sort(a, b, size, bnch);
 	if (flag->bench)
-		// benchmark();
+		benchmark(disorder, flag, bnch);
 }

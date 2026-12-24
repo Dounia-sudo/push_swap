@@ -6,23 +6,26 @@
 /*   By: aybouarg <aybouarg@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 13:20:53 by aybouarg          #+#    #+#             */
-/*   Updated: 2026/12/16 15:18:33 by aybouarg         ###   ########.fr       */
+/*   Updated: 2026/12/24 11:23:44 by aybouarg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	count_bits(int nb)
+static int	count_bits(int nb)
 {
 	int	bits;
 
 	bits = 0;
-	while ((nb >> bits) != 0)
+	while (nb > 0)
+  {
+    nb /= 2;
 		bits++;
+  }
 	return (bits);
 }
 
-void	radix_sort(t_lst **a, t_lst **b, int size)
+void	complex_sort(t_stack **a, t_stack **b, int size, t_bnch *bnch)
 {
 	int	max_bit;
 	int	n;
@@ -36,13 +39,13 @@ void	radix_sort(t_lst **a, t_lst **b, int size)
 		while (i < size)
 		{
 			if ((((*a)->index >> n) & 1) == 0)
-				pb(a, b);
+				pb(a, b, bnch);
 			else
-				ra(a);
+				ra(a, bnch);
 			i++;
 		}
 		while (*b)
-			pa(a, b);
+			pa(a, b, bnch);
 		max_bit--;
 		n++;
 	}
