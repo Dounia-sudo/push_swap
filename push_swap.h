@@ -6,7 +6,7 @@
 /*   By: aybouarg <aybouarg@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 10:05:24 by aybouarg          #+#    #+#             */
-/*   Updated: 2026/12/24 16:02:32 by aybouarg         ###   ########.fr       */
+/*   Updated: 2026/12/24 17:34:21 by aybouarg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -117,7 +117,7 @@ void				swap_five(t_stack **a, t_stack **b, t_bnch *bnch);
 //aglo_sort
 void				tiny_sort(t_stack **a, t_stack **b, t_flags *flag, t_bnch *bnch);
 void				adaptive_sort(t_stack **a, t_stack **b, int size, t_bnch *bnch);
-void	      medium_sort();
+void  medium_sort(t_stack **a, t_stack **b, t_bnch *bnch, int size);
 void	      simple_sort(t_stack **a, t_stack **b, t_bnch *bnch);
 void        complex_sort(t_stack **a, t_stack **b, int size, t_bnch *bnch);
 

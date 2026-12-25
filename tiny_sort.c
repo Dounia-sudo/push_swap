@@ -6,7 +6,7 @@
 /*   By: dobouani <dobouani@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 16:43:29 by dobouani          #+#    #+#             */
-/*   Updated: 2026/12/24 16:02:07 by aybouarg         ###   ########.fr       */
+/*   Updated: 2026/12/24 17:33:14 by aybouarg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,7 @@ void	tiny_sort(t_stack **a, t_stack **b, t_flags *flag, t_bnch *bnch)
 	if (flag->simple)
 		simple_sort(a, b, bnch);
 	else if (flag->medium)
-		medium_sort();
+		medium_sort(a, b, bnch, size);
 	else if (flag->complex)
 		complex_sort(a, b, size, bnch);
 	else if (flag->adaptive)
