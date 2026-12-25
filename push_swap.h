@@ -6,7 +6,7 @@
 /*   By: dobouani <dobouani@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 10:05:24 by aybouarg          #+#    #+#             */
-/*   Updated: 2026/12/22 19:20:11 by dobouani         ###   ########.fr       */
+/*   Updated: 2026/12/25 21:51:33 by dobouani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -93,13 +93,17 @@ int					fill_words(char **arr, char const *s, char c);
 
 // sort_stack
 void				swap_three(t_stack **a);
-t_stack				*min(t_stack **a);
+t_stack				*min(t_stack *a);
 void				swap_four(t_stack **a, t_stack **b);
 void				swap_five(t_stack **a, t_stack **b);
 void				tiny_sort(t_stack **a, t_stack **b, t_flags *flag);
 void				adaptive_sort(t_stack **a, t_stack **b, int size);
 double      calculate_disorder(t_stack *a);
 int     is_sorted(t_stack *a);
+void    meduim_sort(t_stack **a, t_stack **b);
+void    simple_sort(t_stack **a, t_stack **b);
+
+
 
 
 #endif

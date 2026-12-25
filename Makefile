@@ -21,6 +21,8 @@ SRC = parsing/flags_to_zero.c \
 			algorithm/adaptive_sort.c \
 			algorithm/complex_sort.c \
 			tiny_sort.c \
+			simple_sort.c \
+			meduim_sort.c \
 			main.c
 
 OBJS = $(SRC:.c=.o)

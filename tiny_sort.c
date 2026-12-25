@@ -6,7 +6,7 @@
 /*   By: dobouani <dobouani@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 16:16:05 by dobouani          #+#    #+#             */
-/*   Updated: 2026/12/22 19:18:57 by dobouani         ###   ########.fr       */
+/*   Updated: 2026/12/24 16:18:34 by dobouani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ void	tiny_sort(t_stack **a, t_stack **b, t_flags *flag)
 {
 	size_t	size;
 
-	if (!a || !*a || !is_sorted(a))
+	if (!a || !*a || !is_sorted(*a))
 		return ;
 	size = stack_size(*a);
 	if (flag->simple)

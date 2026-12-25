@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   sort_algo.c                                        :+:      :+:    :+:   */
+/*   simple_sort.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: dobouani <dobouani@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 15:08:00 by dobouani          #+#    #+#             */
-/*   Updated: 2026/12/22 15:55:11 by dobouani         ###   ########.fr       */
+/*   Updated: 2026/12/24 18:27:09 by dobouani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,13 +20,9 @@ void    simple_sort(t_stack **a, t_stack **b)
     {
         smallest = min(*a);
         while((*a) != smallest)
-        ra(a);
+            ra(a);
         pb(a,b);
     }
     while(*b)
         pa(a,b);
-}
-void    meduim_sort(t_stack **a, t_stack **b)
-{
-    
 }
